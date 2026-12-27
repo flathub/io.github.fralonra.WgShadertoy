@@ -1,6 +1,6 @@
 app-id: io.github.fralonra.WgShadertoy
 runtime: org.freedesktop.Sdk
-runtime-version: "25.08"
+runtime-version: "26.08"
 sdk: org.freedesktop.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
@@ -8,17 +8,17 @@ command: wgshadertoy
 
 finish-args:
   - --device=dri
-  - --filesystem=host
   - --share=ipc
-  - --socket=x11
+  - --socket=wayland
+  - --socket=fallback-x11
 
 modules:
   - name: wgshadertoy
     sources:
       - type: git
         url: https://github.com/fralonra/wgshadertoy
-        tag: v0.3.3
-        commit: 1b7eae91dc8aeceb883193398cee733e2bbf6d51
+        tag: v0.4.1
+        commit: 13d0b2d06a3b0772dcbabf164b96c2387997ea0e
       - cargo-sources.json
     buildsystem: simple
     build-commands:
